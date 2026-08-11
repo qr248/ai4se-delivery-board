@@ -79,6 +79,16 @@
 - 结果：部署失败，平台执行 `npm run build` 时发现缺少 `build` script。
 - 修复动作：新增 `npm run build` 和 `scripts/build.mjs`，将静态应用复制到 `dist/`。
 
+## 2026-08-11T18:00:00+08:00 · T7 · deployment
+
+- 触发动作：将 build 脚本改为生成 Vinext-compatible 产物。
+- 关键产物：`dist/server/index.js`、`dist/.openai/hosting.json`。
+- 验证命令：`npm test`、`node --check scripts/build.mjs`、`npm run build`。
+- 结果：测试 11/11 通过，build 成功。
+- Sites 部署：version 3，commit `4fd2e5b5795093678daf2f075af076663a7a8b83`，状态 succeeded。
+- 生产 URL：https://ai4se-delivery-board.wavy-daisy-9210.chatgpt.site
+- 保留风险：最终 NJU GitLab CI pass 记录仍需在用户目标仓库中运行后补充。
+
 ## 2026-08-11T11:20:00+08:00 · T0 · writing-plans
 
 - 触发动作：生成 `SPEC.md`、`PLAN.md`、`SPEC_PROCESS.md`、`AGENT_LOG.md` 初稿。

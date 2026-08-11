@@ -96,4 +96,10 @@ The required GitLab job is named `unit-test` in `.gitlab-ci.yml`. It runs `npm t
 
 ## Deployment URL
 
-Local preview is available at `http://localhost:4173`. The production WebUI URL is recorded after Sites deployment succeeds.
+Production WebUI:
+
+https://ai4se-delivery-board.wavy-daisy-9210.chatgpt.site
+
+Local preview is available at `http://localhost:4173`.
+
+Final GitLab CI/CD pass evidence should be added after this project is pushed to the NJU Git repository and the `.gitlab-ci.yml` pipeline completes.
