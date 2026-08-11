@@ -8,6 +8,7 @@ Requires Node.js 22 or newer.
 
 ```bash
 npm test
+npm run build
 npm start
 ```
 
@@ -44,6 +45,14 @@ npm test
 ```
 
 The test suite uses Node's built-in test runner and covers the deterministic rule engine in `src/core.js`.
+
+## Build
+
+```bash
+npm run build
+```
+
+The build command copies the static app into `dist/` for static hosting platforms.
 
 ## Directory Structure
 
@@ -84,3 +93,7 @@ If this project is extended to call external APIs, credentials must be stored th
 ## CI/CD
 
 The required GitLab job is named `unit-test` in `.gitlab-ci.yml`. It runs `npm test` on every branch. A `docker-build` job validates the container build when Docker-in-Docker is available.
+
+## Deployment URL
+
+Local preview is available at `http://localhost:4173`. The production WebUI URL is recorded after Sites deployment succeeds.

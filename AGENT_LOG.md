@@ -72,6 +72,13 @@
 - 修复动作：将服务器边界改为 `resolve` + `relative`；新增 Reflection Helper UI 和 `buildReflectionOutline`；将缺 CI pass 证据升为 blocker；`importWorkspace` 返回 warnings；测试扩展到 11 个并全部通过。
 - 保留风险：当前只能本地验证测试和静态服务；Docker 因本机无命令未验证；远端 CI pass 和 PR 历史需要在用户最终 Git 仓库中完成。
 
+## 2026-08-11T17:48:00+08:00 · T7 · deployment
+
+- 触发动作：创建 Sites 项目并尝试部署 version 1。
+- 版本：commit `34890944d21c7ad83a41dc6c62856c0fde6cb9b3`。
+- 结果：部署失败，平台执行 `npm run build` 时发现缺少 `build` script。
+- 修复动作：新增 `npm run build` 和 `scripts/build.mjs`，将静态应用复制到 `dist/`。
+
 ## 2026-08-11T11:20:00+08:00 · T0 · writing-plans
 
 - 触发动作：生成 `SPEC.md`、`PLAN.md`、`SPEC_PROCESS.md`、`AGENT_LOG.md` 初稿。
