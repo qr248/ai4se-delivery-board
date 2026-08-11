@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI4SE Delivery Board</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <h1>AI4SE Delivery Board</h1>
+          <p>Project B evidence tracker</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="resetButton" class="ghost-button" type="button">Reset</button>
+        <button id="exportMarkdownButton" class="primary-button" type="button">Export report</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="summary-band" aria-labelledby="summaryTitle">
+        <div>
+          <h2 id="summaryTitle">Status</h2>
+          <p id="updatedAt">Not saved yet</p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric">
+            <span class="metric-label">Completion</span>
+            <strong id="completionPercent">0%</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Blockers</span>
+            <strong id="blockerCount">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Warnings</span>
+            <strong id="warningCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="issue-strip" aria-labelledby="issuesTitle">
+        <div class="section-heading">
+          <h2 id="issuesTitle">Next Actions</h2>
+          <span id="riskBadge" class="status-pill">Ready</span>
+        </div>
+        <ol id="nextActions"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="deliverablesTitle">
+        <div class="section-heading">
+          <h2 id="deliverablesTitle">Deliverables</h2>
+          <span>Required project B evidence</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Evidence</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="deliverablesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tasksTitle">
+        <div class="section-heading">
+          <h2 id="tasksTitle">PLAN / TDD Tasks</h2>
+          <button id="addTaskButton" class="secondary-button" type="button">Add task</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Depends on</th>
+                <th>Status</th>
+                <th>Red test</th>
+                <th>Green test</th>
+                <th>Commit</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tasksBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="form-grid" aria-label="Security and distribution">
+        <div class="panel">
+          <div class="section-heading">
+            <h2>Credentials</h2>
+            <span>Local-only scanner</span>
+          </div>
+          <label class="toggle-row">
+            <input id="usesExternalApi" type="checkbox">
+            <span>Project calls an external API</span>
+          </label>
+          <label>
+            Credential strategy
+            <select id="credentialStrategy">
+              <option value="none">No external API / none</option>
+              <option value="os-keychain">OS keychain</option>
+              <option value="secret-manager">Secret manager</option>
+              <option value="encrypted-file">Encrypted file</option>
+              <option value="env-with-risk-note">.env with explicit risk note</option>
+            </select>
+          </label>
+          <label>
+            README security boundary
+            <textarea id="readmeBoundary" rows="4" placeholder="Record how your README explains credential safety."></textarea>
+          </label>
+          <label>
+            Text to scan
+            <textarea id="sampleText" rows="5" placeholder="Paste README snippets or examples. Do not paste real secrets."></textarea>
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading">
+            <h2>CI / Distribution</h2>
+            <span>Manual evidence</span>
+          </div>
+          <label>
+            Test command
+            <input id="testCommand" type="text" placeholder="npm test">
+          </label>
+          <label>
+            CI file path
+            <input id="ciPath" type="text" placeholder=".gitlab-ci.yml">
+          </label>
+          <label class="toggle-row">
+            <input id="hasUnitTestJob" type="checkbox">
+            <span>CI has unit-test job</span>
+          </label>
+          <fieldset>
+            <legend>Distribution modes</legend>
+            <label class="toggle-row">
+              <input class="distributionMode" type="checkbox" value="docker">
+              <span>Docker / OCI</span>
+            </label>
+            <label class="toggle-row">
+              <input class="distributionMode" type="checkbox" value="binary">
+              <span>Native binary</span>
+            </label>
+            <label class="toggle-row">
+              <input class="distributionMode" type="checkbox" value="package">
+              <span>Package manager</span>
+            </label>
+          </fieldset>
+          <label>
+            CI pass evidence
+            <input id="ciPassEvidence" type="text" placeholder="Pipeline URL or pass record">
+          </label>
+          <label>
+            WebUI URL
+            <input id="webUrl" type="url" placeholder="https://example.com">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="exportTitle">
+        <div class="section-heading">
+          <h2 id="exportTitle">Import / Export</h2>
+          <div class="button-row">
+            <button id="exportJsonButton" class="secondary-button" type="button">Export JSON</button>
+            <button id="importJsonButton" class="secondary-button" type="button">Import JSON</button>
+          </div>
+        </div>
+        <textarea id="exportOutput" rows="12" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel" aria-labelledby="reflectionTitle">
+        <div class="section-heading">
+          <h2 id="reflectionTitle">Reflection Helper</h2>
+          <button id="buildReflectionButton" class="secondary-button" type="button">Build outline</button>
+        </div>
+        <textarea id="reflectionOutput" rows="10" spellcheck="false" placeholder="Generate an evidence outline for your own reflection writing."></textarea>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

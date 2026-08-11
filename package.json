@@ -1,0 +1,14 @@
+{
+  "name": "ai4se-delivery-board",
+  "version": "0.1.0",
+  "description": "A static delivery evidence board for AI4SE project B.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

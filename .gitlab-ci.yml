@@ -1,0 +1,19 @@
+stages:
+  - test
+  - package
+
+unit-test:
+  stage: test
+  image: node:22-alpine
+  script:
+    - npm test
+
+docker-build:
+  stage: package
+  image: docker:27
+  services:
+    - docker:27-dind
+  script:
+    - docker build -t ai4se-delivery-board:ci .
+  rules:
+    - if: $CI_COMMIT_BRANCH
