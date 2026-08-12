@@ -89,6 +89,12 @@
 - 生产 URL：https://ai4se-delivery-board.wavy-daisy-9210.chatgpt.site
 - 保留风险：最终 NJU GitLab CI pass 记录仍需在用户目标仓库中运行后补充。
 
+## 2026-08-11T18:15:00+08:00 · T7 · deployment
+
+- 触发动作：提交并部署最终文档记录。
+- Sites 部署：version 4，commit `82b7aafea9fe935342fd6b198285d8e8a1d9f3c4`，状态 succeeded。
+- 生产 URL：https://ai4se-delivery-board.wavy-daisy-9210.chatgpt.site
+
 ## 2026-08-11T11:20:00+08:00 · T0 · writing-plans
 
 - 触发动作：生成 `SPEC.md`、`PLAN.md`、`SPEC_PROCESS.md`、`AGENT_LOG.md` 初稿。
